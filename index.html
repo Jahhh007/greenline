@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greenline - Find Your Financial Greenline</title>
+    <meta name="description" content="Vetted financial tools and strategies for sustainable wealth. Discover high-yield savings, investment platforms, and rewards credit cards.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary-green: #1B4332;
+            --accent-gold: #D4AF37;
+            --white: #FFFFFF;
+        }
+        
+        * {
+            scroll-behavior: smooth;
+            scroll-duration: 500ms;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-green) 0%, #2D5A3D 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #0F2A1E 0%, var(--primary-green) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(27, 67, 50, 0.3);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--primary-green) 0%, #2D5A3D 50%, var(--primary-green) 100%);
+        }
+        
+        .gold-accent {
+            color: var(--accent-gold);
+        }
+        
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(27, 67, 50, 0.95);
+        }
+        
+        .product-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--accent-gold);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary-green);
+        }
+        
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(27, 67, 50, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        
+        .loading-text {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .trust-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-gradient {
+                min-height: 60vh;
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .trust-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+        
+        /* Smooth scroll duration */
+        html {
+            scroll-behavior: smooth;
+            scroll-duration: 500ms;
+        }
+        
+        /* Button click animation */
+        .button-clicked {
+            animation: buttonClick 0.3s ease;
+        }
+        
+        @keyframes buttonClick {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+    
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-text">Redirecting...</div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="text-2xl font-bold text-white">
+                    Greenline
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#products" class="text-white hover:text-yellow-400 transition-colors">Products</a>
+                    <a href="#strategies" class="text-white hover:text-yellow-400 transition-colors">Strategies</a>
+                    <a href="#trust" class="text-white hover:text-yellow-400 transition-colors">About</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero-gradient min-h-screen flex items-center justify-center text-white relative overflow-hidden">
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 text-shadow">
+                Find Your Financial <span class="gold-accent">Greenline</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto text-shadow opacity-90">
+                Vetted tools and strategies for sustainable wealth
+            </p>
+            <button onclick="scrollToSection('products')" class="btn-primary text-white px-8 py-4 rounded-full text-lg font-semibold hover:scale-105 transition-all duration-300">
+                Explore Offers
+            </button>
+        </div>
+        
+        <!-- Decorative Elements -->
+        <div class="absolute top-20 left-10 w-32 h-32 bg-yellow-400 rounded-full opacity-20 animate-pulse"></div>
+        <div class="absolute bottom-20 right-10 w-24 h-24 bg-yellow-400 rounded-full opacity-15 animate-pulse" style="animation-delay: 1s;"></div>
+    </section>
+    
+    <!-- Products Section -->
+    <section id="products" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-4 text-gray-900">
+                <span class="gold-accent">Greenline</span> Certified Picks
+            </h2>
+            <p class="text-xl text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                Carefully vetted financial products that align with your wealth-building goals
+            </p>
+            
+            <div class="product-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- High-Yield Savings -->
+                <div class="card-hover bg-white rounded-xl p-6 shadow-lg">
+                    <div class="product-icon mb-4">💰</div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-900">Marcus by Goldman Sachs</h3>
+                    <p class="text-gray-600 mb-4">High-Yield Online Savings Account</p>
+                    <div class="text-2xl font-bold text-green-700 mb-2">4.50% APY</div>
+                    <p class="text-sm text-gray-500 mb-4">No minimum balance • No monthly fees • FDIC insured</p>
+                    <button onclick="handleButtonClick(this, 'https://www.marcus.com/us/en/savings/high-yield-savings')" class="btn-primary w-full py-3 rounded-lg text-white font-semibold">
+                        Check Offer
+                    </button>
+                </div>
+                
+                <div class="card-hover bg-white rounded-xl p-6 shadow-lg">
+                    <div class="product-icon mb-4">🏦</div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-900">Ally Bank</h3>
+                    <p class="text-gray-600 mb-4">Online Savings Account</p>
+                    <div class="text-2xl font-bold text-green-700 mb-2">4.25% APY</div>
+                    <p class="text-sm text-gray-500 mb-4">No minimums • Daily compounding • 24/7 support</p>
+                    <button onclick="handleButtonClick(this, 'https://www.ally.com/bank/online-savings-account/')" class="btn-primary w-full py-3 rounded-lg text-white font-semibold">
+                        Check Offer
+                    </button>
+                </div>
+                
+                <div class="card-hover bg-white rounded-xl p-6 shadow-lg">
+                    <div class="product-icon mb-4">📈</div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-900">Capital One 360</h3>
+                    <p class="text-gray-600 mb-4">Performance Savings</p>
+                    <div class="text-2xl font-bold text-green-700 mb-2">4.30% APY</div>
+                    <p class="text-sm text-gray-500 mb-4">No fees • Mobile app • Automatic savings tools</p>
+                    <button onclick="handleButtonClick(this, 'https://www.capitalone.com/bank/savings-accounts/360-performance-savings/')" class="btn-primary w-full py-3 rounded-lg text-white font-semibold">
+                        Check Offer
+                    </button>
+                </div>
+                
+                <!-- Investment Platforms -->
+                <div class="card-hover bg-white rounded-xl p-6 shadow-lg">
+                    <div class="product-icon mb-4">📊</div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-900">Vanguard</h3>
+                    <p class="text-gray-600 mb-4">Personal Investor</p>
+                    <div class="text-2xl font-bold text-green-700 mb-2">$0 Commission</div>
+                    <p class="text-sm text-gray-500 mb-4">ETFs & stocks • Low-cost index funds • Retirement planning</p>
+                    <button onclick="handleButtonClick(this, 'https://investor.vanguard.com/')" class="btn-primary w-full py-3 rounded-lg text-white font-semibold">
+                        Check Offer
+                    </button>
+                </div>
+                
+                <div class="card-hover bg-white rounded-xl p-6 shadow-lg">
+                    <div class="product-icon mb-4">🎯</div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-900">Fidelity</h3>
+                    <p class="text-gray-600 mb-4">Investment Platform</p>
+                    <div class="text-2xl font-bold text-green-700 mb-2">$0 Commission</div>
+                    <p class="text-sm text-gray-500 mb-4">Stocks, ETFs, options • Research tools • Fractional shares</p>
+                    <button onclick="handleButtonClick(this, 'https://www.fidelity.com/')" class="btn-primary w-full py-3 rounded-lg text-white font-semibold">
+                        Check Offer
+                    </button>
+                </div>
+                
+                <!-- Credit Cards -->
+                <div class="card-hover bg-white rounded-xl p-6 shadow-lg">
+                    <div class="product-icon mb-4">💳</div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-900">Chase Sapphire Preferred</h3>
+                    <p class="text-gray-600 mb-4">Travel Rewards Card</p>
+                    <div class="text-2xl font-bold text-green-700 mb-2">60K Points</div>
+                    <p class="text-sm text-gray-500 mb-4">$95 annual fee • 2x on travel • Premium benefits</p>
+                    <button onclick="handleButtonClick(this, 'https://www.chase.com/personal/credit-cards/sapphire-preferred')" class="btn-primary w-full py-3 rounded-lg text-white font-semibold">
+                        Check Offer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Trust Section -->
+    <section id="trust" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-900">
+                Why Choose <span class="gold-accent">Greenline</span>
+            </h2>
+            
+            <div class="trust-grid grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="text-center p-8">
+                    <div class="trust-icon mx-auto mb-4">✓</div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-900">Certified & Vetted</h3>
+                    <p class="text-gray-600">48-hour review process ensures every product meets our strict quality standards</p>
+                </div>
+                
+                <div class="text-center p-8">
+                    <div class="trust-icon mx-auto mb-4">🔒</div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-900">Bank-Level Security</h3>
+                    <p class="text-gray-600">256-bit encryption protects your data and financial information</p>
+                </div>
+                
+                <div class="text-center p-8">
+                    <div class="trust-icon mx-auto mb-4">⚖️</div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-900">Zero Commission Bias</h3>
+                    <p class="text-gray-600">Transparent affiliate fees ensure unbiased recommendations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Strategies Section -->
+    <section id="strategies" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-900">
+                Financial <span class="gold-accent">Strategies</span> That Work
+            </h2>
+            
+            <div class="prose prose-lg mx-auto text-gray-700 mb-8">
+                <p class="text-lg leading-relaxed mb-6">
+                    Building sustainable wealth isn't about getting rich quick—it's about making consistent, informed decisions that compound over time. Our approach focuses on three fundamental pillars: maximizing your savings potential through high-yield accounts, diversifying investments across proven platforms, and leveraging rewards programs to accelerate your financial goals.
+                </p>
+                
+                <p class="text-lg leading-relaxed mb-8">
+                    The key is starting early and staying consistent. Even small monthly contributions to a high-yield savings account can grow significantly over time. When combined with strategic credit card rewards and low-cost index fund investing, you create multiple wealth-building streams that work together to secure your financial future.
+                </p>
+            </div>
+            
+            <div class="text-center">
+                <button onclick="handleButtonClick(this, '#')" class="btn-primary px-8 py-4 rounded-full text-white font-semibold text-lg">
+                    Download Free Guide
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="text-2xl font-bold mb-2">Greenline</div>
+                    <p class="text-gray-400">© Greenline 2025</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-blur');
+            } else {
+                navbar.classList.remove('nav-blur');
+            }
+        });
+        
+        // Smooth scroll function
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+        
+        // Button click handler
+        function handleButtonClick(button, url) {
+            // Add click animation
+            button.classList.add('button-clicked');
+            
+            // Show loading overlay
+            document.getElementById('loadingOverlay').style.display = 'flex';
+            
+            // Remove animation class after animation completes
+            setTimeout(() => {
+                button.classList.remove('button-clicked');
+            }, 300);
+            
+            // Navigate after showing loading
+            setTimeout(() => {
+                if (url === '#') {
+                    document.getElementById('loadingOverlay').style.display = 'none';
+                    alert('Guide download would start here!');
+                } else {
+                    window.open(url, '_blank', 'noopener noreferrer');
+                    document.getElementById('loadingOverlay').style.display = 'none';
+                }
+            }, 1000);
+        }
+        
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all cards
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.card-hover');
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        });
+        
+        // Performance optimization: Preload critical resources
+        const link = document.createElement('link');
+        link.rel = 'preconnect';
+        link.href = 'https://cdn.tailwindcss.com';
+        document.head.appendChild(link);
+    </script>
+</body>
+</html>
